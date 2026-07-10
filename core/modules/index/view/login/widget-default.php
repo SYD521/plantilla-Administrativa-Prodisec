@@ -1,18 +1,17 @@
-  <div class="row">
-      <div class="form-group col-sm-6">
-          <p align="center">
-              <img src="uploads/img/logo_pds.png" align="center" width="450" height="250">
-          </p>
-          <center>Dirección: Luis Vargas Torres 5-15 y Luis Gomez Jurado</center>
-          <center>Ibarra-Ecuador</center>
-          <center>Teléfono: (09) 9565-4898</center>
-
+<div class="container">
+  <div class="row d-flex justify-content-center align-items-center vh-100">
+      <div class="col-12 col-md-8 col-lg-6 text-center">
+          <div class="mb-4">
+              <img src="uploads/img/logo_pds.png" class="img-fluid" style="max-width: 400px;" alt="Logo Prodisec">
+              <p class="mt-2">Dirección: Luis Vargas Torres 5-15 y Luis Gomez Jurado, Ibarra-Ecuador</p>
+              <p>Teléfono: (09) 9565-4898</p>
+          </div>
       </div>
-      <div class="form-group col-sm-6">
+      <div class="col-12 col-md-8 col-lg-6">
           <div class="login-box">
               <div class="card card-outline card-primary">
                   <div class="card-header">
-                      <h3>Acceso al sistema</h3>
+                      <h3 class="text-center">Acceso al sistema</h3>                    
                   </div>
                   <div class="card-body login-card-body">
 
@@ -68,17 +67,6 @@
                           <!--end::Row-->
                       </form>
 
-                      <div class="social-auth-links text-center mb-3 d-grid gap-2">
-                          <p>- O -</p>
-                          <a href="#" class="btn btn-primary">
-                              <i class="bi bi-facebook me-2"></i> Iniciar sesión con Facebook
-                          </a>
-                          <a href="#" class="btn btn-danger">
-                              <i class="bi bi-google me-2"></i> Iniciar sesión con Google
-                          </a>
-                      </div>
-                      <!-- /.social-auth-links -->
-
                       <p class="mb-1">
                           <a href="forgot-password.html">Olvidé mi contraseña</a>
                       </p>
@@ -91,3 +79,4 @@
           </div>
       </div>
   </div>
+</div>

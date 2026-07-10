@@ -4,7 +4,7 @@
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Prodisec | Dashboard</title>
+    <title>Prodisec | Sistema</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -104,6 +104,7 @@
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
+        <?php if (isset($_SESSION['user_idrol']) && $_SESSION['user_idrol'] != null) : ?>
         <!--begin::Header-->
         <nav class="app-header navbar navbar-expand bg-body">
             <!--begin::Container-->
@@ -115,31 +116,11 @@
                             <i class="bi bi-list"></i>
                         </a>
                     </li>
-
-                    <li class="nav-item d-none d-md-block">
-                        <a href="./index.html" class="nav-link">
-                            <i class="bi bi-grid-1x2 me-1" aria-hidden="true"></i>
-                            Live preview
-                        </a>
-                    </li>
-                    <li class="nav-item d-none d-md-block">
-                        <a href="./docs/introduction.html" class="nav-link">
-                            <i class="bi bi-book me-1" aria-hidden="true"></i>
-                            Documentation
-                        </a>
-                    </li>
                 </ul>
                 <!--end::Start Navbar Links-->
 
                 <!--begin::End Navbar Links-->
                 <ul class="navbar-nav ms-auto">
-                    <!--begin::Navbar Search-->
-                    <li class="nav-item">
-                        <a class="nav-link" data-widget="navbar-search" href="#" role="button">
-                            <i class="bi bi-search"></i>
-                        </a>
-                    </li>
-                    <!--end::Navbar Search-->
 
                     <!--begin::Messages Dropdown Menu-->
                     <li class="nav-item dropdown">
@@ -322,41 +303,29 @@
                     <li class="nav-item dropdown user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                             <img
-                                src="uploads/fotos/rene.jpeg"
+                                src="uploads/fotos/<?php if (isset($_SESSION['user_foto'])) {
+                                                                echo $_SESSION['user_foto'];
+                                                            } else {
+                                                                echo 'user.jpg';
+                                                            }
+                                                    ?>"
                                 class="user-image rounded-circle shadow"
                                 alt="User Image" />
-                            <span class="d-none d-md-inline">René Pilataxi A</span>
+                            <span class="d-none d-md-inline"><?php if (isset($_SESSION['user_apenom'])) echo $_SESSION['user_apenom']; ?></span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                             <!--begin::User Image-->
                             <li class="user-header text-bg-primary">
                                 <img
-                                    src="uploads/fotos/rene.jpeg"
+                                    src="uploads/fotos/<?php if (isset($_SESSION['user_foto'])) echo $_SESSION['user_foto']; ?>"
                                     class="rounded-circle shadow"
                                     alt="User Image" />
                                 <p>
-                                    René Pilataxi - Web Developer
-                                    <small>Desde Nov. 2000</small>
+                                    <?php if (isset($_SESSION['user_apenom'])) echo $_SESSION['user_apenom']; ?>
+                                    <small>Desde 2026</small>    
                                 </p>
                             </li>
                             <!--end::User Image-->
-                            <!--begin::Menu Body-->
-                            <li class="user-body">
-                                <!--begin::Row-->
-                                <div class="row">
-                                    <div class="col-4 text-center">
-                                        <a href="#">Followers</a>
-                                    </div>
-                                    <div class="col-4 text-center">
-                                        <a href="#">Sales</a>
-                                    </div>
-                                    <div class="col-4 text-center">
-                                        <a href="#">Friends</a>
-                                    </div>
-                                </div>
-                                <!--end::Row-->
-                            </li>
-                            <!--end::Menu Body-->
                             <!--begin::Menu Footer-->
                             <li class="user-footer">
                                 <a href="#" class="btn btn-outline-secondary">Profile</a>
@@ -372,6 +341,7 @@
             <!--end::Container-->
         </nav>
         <!--end::Header-->
+
         <!--begin::Sidebar-->
         <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
             <!--begin::Sidebar Brand-->
@@ -494,6 +464,7 @@
             <!--end::Sidebar Wrapper-->
         </aside>
         <!--end::Sidebar-->
+        <?php endif; ?>
         <!--begin::App Main-->
         <main class="app-main">
             <!--begin::App Content Header-->
@@ -503,13 +474,6 @@
                     <!--begin::Row-->
                     <div class="row">
                         <div class="col-sm-6">
-                            <h3 class="mb-0">Dashboard</h3>
-                        </div>
-                        <div class="col-sm-6">
-                            <ol class="breadcrumb float-sm-end">
-                                <li class="breadcrumb-item"><a href="#">Home</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
-                            </ol>
                         </div>
                     </div>
                     <!--end::Row-->
@@ -523,7 +487,7 @@
                 <div class="container-fluid">
 
                     <?php
-                    if (isset($_SESSION['user_id']) && $_SESSION['user_id'] != "") {
+                    if (isset($_SESSION['user_idrol']) && $_SESSION['user_idrol'] != null) {
                         View::load("index");
                     } else {
                         View::load("login");
